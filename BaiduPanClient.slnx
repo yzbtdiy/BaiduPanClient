@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BaiduPanClient.Core/BaiduPanClient.Core.csproj" />
+  <Project Path="BaiduPanClient.Desktop/BaiduPanClient.Desktop.csproj" />
+</Solution>

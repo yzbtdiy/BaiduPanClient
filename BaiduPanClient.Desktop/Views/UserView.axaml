@@ -1,0 +1,339 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BaiduPanClient.Desktop.ViewModels"
+             mc:Ignorable="d"
+             x:Class="BaiduPanClient.Desktop.Views.UserView"
+             x:DataType="vm:UserViewModel"
+             Background="{StaticResource SurfaceBrush}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="24,18"
+                BoxShadow="0 1 4 0 #00000008">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="账号信息" Classes="h1" FontSize="24"/>
+                    <TextBlock Text="查看网盘配额和账号信息" 
+                               Classes="caption"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                    <Button Classes="secondary" 
+                            Command="{Binding RefreshCommand}" 
+                            Padding="16,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon Data="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+                                      Width="18" Height="18"/>
+                            <TextBlock Text="刷新"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="danger" 
+                            Command="{Binding LogoutCommand}" 
+                            Padding="16,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon Data="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"
+                                      Width="18" Height="18"/>
+                            <TextBlock Text="退出登录"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" 
+                      Padding="24"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="20">
+                <!-- Loading -->
+                <StackPanel IsVisible="{Binding IsLoading}"
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center"
+                            Spacing="20"
+                            Margin="0,100">
+                    <Border Width="48" Height="48" CornerRadius="24"
+                            BorderBrush="{StaticResource PrimaryBrush}"
+                            BorderThickness="3"
+                            Background="Transparent">
+                        <Border.Styles>
+                            <Style Selector="Border">
+                                <Style.Animations>
+                                    <Animation IterationCount="Infinite" Duration="0:0:1">
+                                        <KeyFrame Cue="0%">
+                                            <Setter Property="RotateTransform.Angle" Value="0"/>
+                                        </KeyFrame>
+                                        <KeyFrame Cue="100%">
+                                            <Setter Property="RotateTransform.Angle" Value="360"/>
+                                        </KeyFrame>
+                                    </Animation>
+                                </Style.Animations>
+                            </Style>
+                        </Border.Styles>
+                    </Border>
+                    <TextBlock Text="加载中..." Classes="body" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Content -->
+                <StackPanel IsVisible="{Binding !IsLoading}" Spacing="20" Margin="0,0,0,24">
+
+                    <!-- User Card -->
+                    <Border Classes="card" 
+                            IsVisible="{Binding UserInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <!-- Avatar -->
+                            <Border Grid.Column="0" 
+                                    Width="80" 
+                                    Height="80" 
+                                    CornerRadius="40"
+                                    Background="{StaticResource PrimaryGradientBrush}"
+                                    Margin="0,0,24,0"
+                                    BoxShadow="0 4 16 0 #3B5BDB30">
+                                <PathIcon Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                                          Width="36" Height="36"
+                                          Foreground="White"/>
+                            </Border>
+
+                            <!-- Info -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="14">
+                                    <TextBlock Text="{Binding UserInfo.NetdiskName}"
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <Border CornerRadius="16" 
+                                            Padding="12,5"
+                                            Background="{StaticResource PrimaryGradientBrush}">
+                                        <TextBlock Text="{Binding UserInfo.VipTypeDisplay}"
+                                                   FontSize="13" 
+                                                   Foreground="White"
+                                                   FontWeight="SemiBold"/>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="24">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="百度账号：" 
+                                                   Classes="caption"/>
+                                        <TextBlock Text="{Binding UserInfo.BaiduName}" 
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="用户 ID：" 
+                                                   Classes="caption"/>
+                                        <TextBlock Text="{Binding UserInfo.Uk}" 
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Quota Card -->
+                    <Border Classes="card" 
+                            IsVisible="{Binding QuotaInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <StackPanel Spacing="24">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Border Width="40" Height="40" CornerRadius="10"
+                                        Background="{StaticResource InfoLightBrush}">
+                                    <PathIcon Data="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+                                              Width="22" Height="22"
+                                              Foreground="{StaticResource InfoBrush}"/>
+                                </Border>
+                                <TextBlock Text="存储空间" Classes="h3" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Progress Section -->
+                            <Grid RowDefinitions="Auto,Auto,Auto">
+                                <!-- Labels -->
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="已使用 " Classes="caption"/>
+                                        <TextBlock Text="{Binding QuotaInfo.UsedDisplay}" 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="总容量 " Classes="caption"/>
+                                        <TextBlock Text="{Binding QuotaInfo.TotalDisplay}" 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Progress Bar -->
+                                <ProgressBar Grid.Row="1"
+                                             Classes="quota"
+                                             Value="{Binding QuotaInfo.UsedPercent}"
+                                             Maximum="100"
+                                             Margin="0,0,0,20"/>
+
+                                <!-- Stats Grid -->
+                                <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*">
+                                    <StackPanel Spacing="6" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding QuotaInfo.UsedDisplay}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource PrimaryBrush}"/>
+                                        <TextBlock Text="已使用" Classes="caption"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding QuotaInfo.FreeDisplay}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource SuccessBrush}"/>
+                                        <TextBlock Text="剩余空间" Classes="caption"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Spacing="6" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding QuotaInfo.TotalDisplay}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="总容量" Classes="caption"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" Spacing="6" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding QuotaInfo.UsedPercent, StringFormat='{}{0:F1}%%'}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{Binding QuotaInfo.UsedPercent, Converter={x:Static ObjectConverters.IsNotNull}, ConverterParameter='#10B981;#F59E0B;#EF4444'}"/>
+                                        <TextBlock Text="使用率" Classes="caption"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+
+                            <!-- Expire Warning -->
+                            <Border CornerRadius="10" 
+                                    Padding="14" 
+                                    Background="{StaticResource WarningLightBrush}"
+                                    IsVisible="{Binding QuotaInfo.Expire}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <PathIcon Data="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"
+                                              Width="20" Height="20"
+                                              Foreground="{StaticResource WarningBrush}"/>
+                                    <TextBlock Text="7天内有容量即将到期，请及时续费" 
+                                               Classes="body"
+                                               Foreground="#B45309" 
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Directory Settings -->
+                    <Border Classes="card">
+                        <StackPanel Spacing="20">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Border Width="40" Height="40" CornerRadius="10"
+                                        Background="{StaticResource SuccessLightBrush}">
+                                    <PathIcon Data="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                              Width="22" Height="22"
+                                              Foreground="{StaticResource SuccessBrush}"/>
+                                </Border>
+                                <TextBlock Text="目录设置" Classes="h3" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Download Path -->
+                            <StackPanel Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon Data="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"
+                                              Width="18" Height="18"
+                                              Foreground="{StaticResource PrimaryBrush}"/>
+                                    <TextBlock Text="默认下载目录" Classes="label"/>
+                                </StackPanel>
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <Border Grid.Column="0" 
+                                            Background="#F8FAFC" 
+                                            CornerRadius="8"
+                                            BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="1"
+                                            Padding="12,10"
+                                            Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding DownloadPath}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   FontSize="13"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Button Grid.Column="1" 
+                                            Classes="secondary"
+                                            Padding="12,10"
+                                            Margin="0,0,8,0"
+                                            Command="{Binding OpenDownloadPathCommand}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <PathIcon Data="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                                                      Width="16" Height="16"/>
+                                            <TextBlock Text="打开"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="2" 
+                                            Classes="primary"
+                                            Padding="12,10"
+                                            Command="{Binding SelectDownloadPathCommand}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <PathIcon Data="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                                                      Width="16" Height="16"/>
+                                            <TextBlock Text="更改"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Divider -->
+                            <Border Background="{StaticResource BorderLightBrush}" Height="1"/>
+
+                            <!-- Upload Path -->
+                            <StackPanel Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon Data="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"
+                                              Width="18" Height="18"
+                                              Foreground="{StaticResource SuccessBrush}"/>
+                                    <TextBlock Text="默认上传目录" Classes="label"/>
+                                </StackPanel>
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <Border Grid.Column="0" 
+                                            Background="#F8FAFC" 
+                                            CornerRadius="8"
+                                            BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="1"
+                                            Padding="12,10"
+                                            Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding UploadPath}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   FontSize="13"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Button Grid.Column="1" 
+                                            Classes="secondary"
+                                            Padding="12,10"
+                                            Margin="0,0,8,0"
+                                            Command="{Binding OpenUploadPathCommand}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <PathIcon Data="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                                                      Width="16" Height="16"/>
+                                            <TextBlock Text="打开"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="2" 
+                                            Classes="primary"
+                                            Padding="12,10"
+                                            Command="{Binding SelectUploadPathCommand}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <PathIcon Data="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                                                      Width="16" Height="16"/>
+                                            <TextBlock Text="更改"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

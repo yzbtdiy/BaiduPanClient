@@ -1,0 +1,45 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BaiduPanClient.Desktop.App"
+             xmlns:local="using:BaiduPanClient.Desktop"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+  
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://BaiduPanClient.Desktop/Styles/AppStyles.axaml"/>
+        
+        <!-- Window styling -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+        </Style>
+        
+        <!-- Smooth transitions for all controls -->
+        <Style Selector="Button">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        
+        <!-- Scrollbar Styling -->
+        <Style Selector="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+        </Style>
+        
+        <Style Selector="ScrollBar /template/ Thumb">
+            <Setter Property="Background" Value="#CBD5E1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="ScrollBar /template/ Thumb:pointerover">
+            <Setter Property="Background" Value="#94A3B8"/>
+        </Style>
+    </Application.Styles>
+</Application>

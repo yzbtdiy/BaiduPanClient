@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BaiduPanClient.Desktop.Views.RenameDialog"
+        Title="重命名"
+        Width="460" Height="220"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Grid Margin="28" RowDefinitions="Auto,*,Auto">
+        <!-- Icon and Title -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,16">
+            <Border Width="40" Height="40" CornerRadius="20"
+                    Background="{StaticResource SelectedBgBrush}">
+                <PathIcon Data="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                          Width="22" Height="22"
+                          Foreground="{StaticResource PrimaryBrush}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="重命名" 
+                       FontSize="18" 
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        <!-- Input -->
+        <StackPanel Grid.Row="1" Spacing="8">
+            <TextBlock Text="新文件名" Classes="label"/>
+            <TextBox x:Name="NameBox" 
+                     Height="44" 
+                     Classes="input"
+                     VerticalContentAlignment="Center"/>
+        </StackPanel>
+        
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    Spacing="10"
+                    HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button Classes="secondary" 
+                    Width="90" 
+                    Height="38"
+                    x:Name="CancelBtn">取消</Button>
+            <Button Classes="primary" 
+                    Width="90" 
+                    Height="38"
+                    x:Name="OkBtn">确定</Button>
+        </StackPanel>
+    </Grid>
+</Window>

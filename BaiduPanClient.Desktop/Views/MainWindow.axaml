@@ -1,0 +1,144 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BaiduPanClient.Desktop.ViewModels"
+        xmlns:views="using:BaiduPanClient.Desktop.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="BaiduPanClient.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="百度网盘客户端"
+        Width="1280" Height="800"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource SurfaceBrush}">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Panel>
+        <!-- Login View -->
+        <ContentControl Content="{Binding CurrentPage}"
+                        IsVisible="{Binding !IsLoggedIn}">
+            <ContentControl.DataTemplates>
+                <DataTemplate DataType="vm:LoginViewModel">
+                    <views:LoginView/>
+                </DataTemplate>
+            </ContentControl.DataTemplates>
+        </ContentControl>
+
+        <!-- Main App Layout -->
+        <Grid ColumnDefinitions="260,*" IsVisible="{Binding IsLoggedIn}">
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarGradientBrush}">
+                <DockPanel>
+                    <!-- Logo -->
+                    <Border DockPanel.Dock="Top" Padding="24,28,24,20">
+                        <StackPanel Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <Border Width="44" Height="44" CornerRadius="12"
+                                        Background="{StaticResource PrimaryGradientBrush}"
+                                        BoxShadow="0 4 16 0 #3B5BDB40">
+                                    <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                                              Width="24" Height="24"
+                                              Foreground="White"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="百度网盘" FontSize="16" FontWeight="Bold"
+                                               Foreground="White"/>
+                                    <TextBlock Text="桌面客户端" FontSize="12"
+                                               Foreground="{StaticResource SidebarTextBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Divider -->
+                    <Border DockPanel.Dock="Top" Height="1" 
+                            Background="#FFFFFF10" 
+                            Margin="24,0"/>
+
+                    <!-- Navigation -->
+                    <StackPanel DockPanel.Dock="Top" Margin="16,24,16,0" Spacing="6">
+                        <!-- Files -->
+                        <Button Classes="nav-item"
+                                Classes.active="{Binding IsFilesPageActive}"
+                                Command="{Binding NavigateToFilesCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <Panel Width="24" Height="24">
+                                    <PathIcon Data="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                              Width="22" Height="22"
+                                              Foreground="{Binding $parent[Button].Foreground}"/>
+                                </Panel>
+                                <TextBlock Text="我的文件" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Transfer -->
+                        <Button Classes="nav-item"
+                                Classes.active="{Binding IsTransferPageActive}"
+                                Command="{Binding NavigateToTransferCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <Panel Width="24" Height="24">
+                                    <PathIcon Data="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"
+                                              Width="22" Height="22"
+                                              Foreground="{Binding $parent[Button].Foreground}"/>
+                                </Panel>
+                                <TextBlock Text="传输列表" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- User -->
+                        <Button Classes="nav-item"
+                                Classes.active="{Binding IsUserPageActive}"
+                                Command="{Binding NavigateToUserCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <Panel Width="24" Height="24">
+                                    <PathIcon Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                                              Width="22" Height="22"
+                                              Foreground="{Binding $parent[Button].Foreground}"/>
+                                </Panel>
+                                <TextBlock Text="账号" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Bottom Info -->
+                    <Grid DockPanel.Dock="Bottom">
+                        <Border Padding="24,16" VerticalAlignment="Bottom">
+                            <StackPanel Spacing="8">
+                                <Border Height="1" Background="#FFFFFF10"/>
+                                <TextBlock Text="百度网盘开放平台客户端" 
+                                           FontSize="11"
+                                           Foreground="#6B7280"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="v1.0.0" 
+                                           FontSize="10"
+                                           Foreground="#4A5270"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!-- Main Content -->
+            <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}">
+                <ContentControl Content="{Binding CurrentPage}">
+                    <ContentControl.DataTemplates>
+                        <DataTemplate DataType="vm:FileListViewModel">
+                            <views:FileListView/>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:TransferViewModel">
+                            <views:TransferView/>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:UserViewModel">
+                            <views:UserView/>
+                        </DataTemplate>
+                    </ContentControl.DataTemplates>
+                </ContentControl>
+            </Border>
+        </Grid>
+    </Panel>
+</Window>

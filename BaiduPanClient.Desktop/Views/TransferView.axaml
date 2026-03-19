@@ -1,0 +1,289 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BaiduPanClient.Desktop.ViewModels"
+             xmlns:m="using:BaiduPanClient.Core.Models"
+             mc:Ignorable="d"
+             x:Class="BaiduPanClient.Desktop.Views.TransferView"
+             x:DataType="vm:TransferViewModel"
+             Background="{StaticResource SurfaceBrush}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="24,18"
+                BoxShadow="0 1 4 0 #00000008">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="传输列表" Classes="h1" FontSize="24"/>
+                    <TextBlock Text="管理上传和下载任务" 
+                               Classes="caption" 
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+                <Button Grid.Column="1" 
+                        Classes="secondary" 
+                        Command="{Binding ClearCompletedCommand}"
+                        Padding="16,10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                                  Width="16" Height="16"/>
+                        <TextBlock Text="清除已完成"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" Padding="24">
+            <StackPanel Spacing="24">
+
+                <!-- Upload Section -->
+                <Border Classes="card">
+                    <StackPanel Spacing="20">
+                        <!-- Section Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="10"
+                                    Background="{StaticResource SuccessLightBrush}">
+                                <PathIcon Data="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"
+                                          Width="22" Height="22"
+                                          Foreground="{StaticResource SuccessBrush}"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="上传任务" Classes="h3"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Classes="badge">
+                                        <TextBlock Text="{Binding UploadTasks.Count}"
+                                                   FontSize="12" 
+                                                   Foreground="{StaticResource PrimaryBrush}"
+                                                   FontWeight="SemiBold"/>
+                                    </Border>
+                                    <TextBlock Text="个任务" 
+                                               Classes="helper"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Empty State -->
+                        <Border IsVisible="{Binding UploadTasks.Count, Converter={x:Static ObjectConverters.IsNull}}"
+                                Classes="empty-state">
+                            <StackPanel HorizontalAlignment="Center" Spacing="12">
+                                <Border Width="64" Height="64" CornerRadius="32"
+                                        Background="#F0FDF4">
+                                    <PathIcon Data="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"
+                                              Width="28" Height="28"
+                                              Foreground="#86EFAC"/>
+                                </Border>
+                                <TextBlock Text="暂无上传任务" 
+                                           Classes="caption" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Upload List -->
+                        <ItemsControl ItemsSource="{Binding UploadTasks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="m:UploadTask">
+                                    <Border Padding="0,14" 
+                                            BorderBrush="{StaticResource BorderLightBrush}"
+                                            BorderThickness="0,0,0,1">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="10">
+                                                <!-- File Info -->
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <TextBlock Text="{Binding FileName}"
+                                                               FontSize="14" 
+                                                               FontWeight="Medium"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               MaxWidth="400"/>
+                                                    <Border CornerRadius="12" 
+                                                            Padding="8,3"
+                                                            Background="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}, ConverterParameter='#EEF2FF;#F0FDF4;#FEE2E2'}">
+                                                        <TextBlock FontSize="11" 
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}, ConverterParameter='#3B5BDB;#10B981;#EF4444'}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Status"/>
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Border>
+                                                </StackPanel>
+                                                
+                                                <!-- Progress -->
+                                                <ProgressBar Classes="upload"
+                                                             Value="{Binding Progress}"
+                                                             Maximum="100"/>
+                                                
+                                                <!-- Details -->
+                                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                                    <TextBlock FontSize="12" 
+                                                               Foreground="{StaticResource TextSecondaryBrush}">
+                                                        <Run Text="{Binding UploadedDisplay}"/>
+                                                        <Run Text=" / "/>
+                                                        <Run Text="{Binding FileSizeDisplay}"/>
+                                                    </TextBlock>
+                                                    <TextBlock Text="{Binding RemotePath}"
+                                                               FontSize="12" 
+                                                               Foreground="{StaticResource TextTertiaryBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               MaxWidth="300"/>
+                                                </StackPanel>
+                                                
+                                                <!-- Error -->
+                                                <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                        Background="{StaticResource DangerLightBrush}"
+                                                        CornerRadius="6"
+                                                        Padding="10,6">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                                                                  Width="14" Height="14"
+                                                                  Foreground="{StaticResource DangerBrush}"/>
+                                                        <TextBlock Text="{Binding ErrorMessage}"
+                                                                   FontSize="12" 
+                                                                   Foreground="{StaticResource DangerBrush}"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </StackPanel>
+                                            
+                                            <!-- Cancel Button -->
+                                            <Button Grid.Column="1" 
+                                                    Classes="icon" 
+                                                    Width="32" 
+                                                    Height="32"
+                                                    Padding="6" 
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding $parent[UserControl].((vm:TransferViewModel)DataContext).CancelTaskCommand}"
+                                                    CommandParameter="{Binding Id}"
+                                                    ToolTip.Tip="取消任务">
+                                                <PathIcon Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                                                          Width="16" Height="16"/>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Download Section -->
+                <Border Classes="card">
+                    <StackPanel Spacing="20">
+                        <!-- Section Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="10"
+                                    Background="{StaticResource InfoLightBrush}">
+                                <PathIcon Data="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"
+                                          Width="22" Height="22"
+                                          Foreground="{StaticResource InfoBrush}"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="下载任务" Classes="h3"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Classes="badge">
+                                        <TextBlock Text="{Binding DownloadTasks.Count}"
+                                                   FontSize="12" 
+                                                   Foreground="{StaticResource PrimaryBrush}"
+                                                   FontWeight="SemiBold"/>
+                                    </Border>
+                                    <TextBlock Text="个任务" 
+                                               Classes="helper"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Empty State -->
+                        <Border IsVisible="{Binding DownloadTasks.Count, Converter={x:Static ObjectConverters.IsNull}}"
+                                Classes="empty-state">
+                            <StackPanel HorizontalAlignment="Center" Spacing="12">
+                                <Border Width="64" Height="64" CornerRadius="32"
+                                        Background="{StaticResource InfoLightBrush}">
+                                    <PathIcon Data="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"
+                                              Width="28" Height="28"
+                                              Foreground="{StaticResource AccentLightColor}"/>
+                                </Border>
+                                <TextBlock Text="暂无下载任务" 
+                                           Classes="caption" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Download List -->
+                        <ItemsControl ItemsSource="{Binding DownloadTasks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="m:DownloadTask">
+                                    <Border Padding="0,14" 
+                                            BorderBrush="{StaticResource BorderLightBrush}"
+                                            BorderThickness="0,0,0,1">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="10">
+                                                <!-- File Info -->
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <TextBlock Text="{Binding FileName}"
+                                                               FontSize="14" 
+                                                               FontWeight="Medium"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               MaxWidth="400"/>
+                                                    <Border CornerRadius="12" 
+                                                            Padding="8,3"
+                                                            Background="{StaticResource SelectedBgBrush}">
+                                                        <TextBlock FontSize="11" 
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource PrimaryBrush}"
+                                                                   Text="{Binding Status}"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                
+                                                <!-- Progress -->
+                                                <ProgressBar Classes="upload"
+                                                             Value="{Binding Progress}"
+                                                             Maximum="100"/>
+                                                
+                                                <!-- Path -->
+                                                <TextBlock FontSize="12" 
+                                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                                           Text="{Binding LocalFilePath}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                
+                                                <!-- Error -->
+                                                <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                        Background="{StaticResource DangerLightBrush}"
+                                                        CornerRadius="6"
+                                                        Padding="10,6">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                                                                  Width="14" Height="14"
+                                                                  Foreground="{StaticResource DangerBrush}"/>
+                                                        <TextBlock Text="{Binding ErrorMessage}"
+                                                                   FontSize="12" 
+                                                                   Foreground="{StaticResource DangerBrush}"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </StackPanel>
+                                            
+                                            <!-- Cancel Button -->
+                                            <Button Grid.Column="1" 
+                                                    Classes="icon" 
+                                                    Width="32" 
+                                                    Height="32"
+                                                    Padding="6" 
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding $parent[UserControl].((vm:TransferViewModel)DataContext).CancelTaskCommand}"
+                                                    CommandParameter="{Binding Id}"
+                                                    ToolTip.Tip="取消任务">
+                                                <PathIcon Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                                                          Width="16" Height="16"/>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

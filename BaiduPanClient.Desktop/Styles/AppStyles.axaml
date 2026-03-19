@@ -1,0 +1,567 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================ -->
+    <!-- Color Palette & Resources -->
+    <!-- ============================================ -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- Primary Colors - Modern Blue Gradient -->
+            <Color x:Key="PrimaryColor">#3B5BDB</Color>
+            <Color x:Key="PrimaryLightColor">#5C7CFA</Color>
+            <Color x:Key="PrimaryDarkColor">#2F4AC0</Color>
+            <Color x:Key="PrimaryGradientStart">#4C6EF5</Color>
+            <Color x:Key="PrimaryGradientEnd">#3B5BDB</Color>
+            
+            <!-- Accent Colors -->
+            <Color x:Key="AccentColor">#339AF0</Color>
+            <Color x:Key="AccentLightColor">#74C0FC</Color>
+            
+            <!-- Background Colors -->
+            <Color x:Key="SurfaceColor">#F8FAFC</Color>
+            <Color x:Key="SurfaceElevatedColor">#FFFFFF</Color>
+            <Color x:Key="SidebarBgColor">#1A1B2E</Color>
+            <Color x:Key="SidebarActiveColor">#2D2F45</Color>
+            <Color x:Key="SidebarHoverColor">#25263D</Color>
+            <Color x:Key="SidebarTextColor">#A0A3BD</Color>
+            <Color x:Key="SidebarTextActiveColor">#FFFFFF</Color>
+            
+            <!-- Text Colors -->
+            <Color x:Key="TextPrimaryColor">#1E293B</Color>
+            <Color x:Key="TextSecondaryColor">#64748B</Color>
+            <Color x:Key="TextTertiaryColor">#94A3B8</Color>
+            
+            <!-- Status Colors -->
+            <Color x:Key="SuccessColor">#10B981</Color>
+            <Color x:Key="SuccessLightColor">#D1FAE5</Color>
+            <Color x:Key="WarningColor">#F59E0B</Color>
+            <Color x:Key="WarningLightColor">#FEF3C7</Color>
+            <Color x:Key="DangerColor">#EF4444</Color>
+            <Color x:Key="DangerLightColor">#FEE2E2</Color>
+            <Color x:Key="InfoColor">#3B82F6</Color>
+            <Color x:Key="InfoLightColor">#DBEAFE</Color>
+            
+            <!-- Border & Divider -->
+            <Color x:Key="BorderColor">#E2E8F0</Color>
+            <Color x:Key="BorderLightColor">#F1F5F9</Color>
+            
+            <!-- Hover & Active States -->
+            <Color x:Key="HoverBgColor">#F1F5F9</Color>
+            <Color x:Key="SelectedBgColor">#EEF2FF</Color>
+            
+            <!-- Brushes -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+            <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource PrimaryLightColor}"/>
+            <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+            <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+            <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+            <SolidColorBrush x:Key="SidebarActiveBrush" Color="{StaticResource SidebarActiveColor}"/>
+            <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource SidebarHoverColor}"/>
+            <SolidColorBrush x:Key="SidebarTextBrush" Color="{StaticResource SidebarTextColor}"/>
+            <SolidColorBrush x:Key="SidebarTextActiveBrush" Color="{StaticResource SidebarTextActiveColor}"/>
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+            <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+            <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+            <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}"/>
+            <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+            <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}"/>
+            <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+            <SolidColorBrush x:Key="DangerLightBrush" Color="{StaticResource DangerLightColor}"/>
+            <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+            <SolidColorBrush x:Key="InfoLightBrush" Color="{StaticResource InfoLightColor}"/>
+            <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+            <SolidColorBrush x:Key="BorderLightBrush" Color="{StaticResource BorderLightColor}"/>
+            <SolidColorBrush x:Key="HoverBgBrush" Color="{StaticResource HoverBgColor}"/>
+            <SolidColorBrush x:Key="SelectedBgBrush" Color="{StaticResource SelectedBgColor}"/>
+            
+            <!-- Gradients -->
+            <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Offset="0" Color="{StaticResource PrimaryGradientStart}"/>
+                <GradientStop Offset="1" Color="{StaticResource PrimaryGradientEnd}"/>
+            </LinearGradientBrush>
+            
+            <LinearGradientBrush x:Key="SidebarGradientBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+                <GradientStop Offset="0" Color="#1A1B2E"/>
+                <GradientStop Offset="1" Color="#252842"/>
+            </LinearGradientBrush>
+            
+            <!-- Shadows -->
+            <BoxShadows x:Key="ShadowSm">0 1 2 0 #0000000D</BoxShadows>
+            <BoxShadows x:Key="ShadowMd">0 4 6 -1 #0000001A, 0 2 4 -2 #0000001A</BoxShadows>
+            <BoxShadows x:Key="ShadowLg">0 10 15 -3 #0000001A, 0 4 6 -4 #0000001A</BoxShadows>
+            <BoxShadows x:Key="ShadowXl">0 20 25 -5 #0000001A, 0 8 10 -6 #0000001A</BoxShadows>
+            <BoxShadows x:Key="CardShadow">0 2 8 0 #0000000A, 0 4 16 0 #00000008</BoxShadows>
+            <BoxShadows x:Key="CardShadowHover">0 8 24 0 #00000014, 0 4 12 0 #0000000A</BoxShadows>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- ============================================ -->
+    <!-- Button Styles -->
+    <!-- ============================================ -->
+    
+    <!-- Primary Button -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+    </Style>
+    <Style Selector="Button.primary:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.98)"/>
+    </Style>
+    <Style Selector="Button.primary:disabled">
+        <Setter Property="Opacity" Value="0.5"/>
+    </Style>
+
+    <!-- Secondary Button -->
+    <Style Selector="Button.secondary">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource HoverBgBrush}"/>
+    </Style>
+
+    <!-- Ghost Button -->
+    <Style Selector="Button.ghost">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#EEF2FF"/>
+    </Style>
+
+    <!-- Danger Button -->
+    <Style Selector="Button.danger">
+        <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#DC2626"/>
+    </Style>
+    <Style Selector="Button.danger:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.98)"/>
+    </Style>
+
+    <!-- Icon Button -->
+    <Style Selector="Button.icon">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                <BrushTransition Property="Foreground" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource HoverBgBrush}"/>
+    </Style>
+    <Style Selector="Button.icon:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+    <Style Selector="Button.icon:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.95)"/>
+    </Style>
+
+    <!-- Tool Button (for toolbars) -->
+    <Style Selector="Button.tool">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                <BrushTransition Property="Foreground" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.tool:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource HoverBgBrush}"/>
+    </Style>
+    <Style Selector="Button.tool:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Navigation Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Button.nav-item">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource SidebarTextBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="16,12"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                <BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.nav-item:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource SidebarHoverBrush}"/>
+    </Style>
+    <Style Selector="Button.nav-item:pointerover">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.nav-item.active /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+    <Style Selector="Button.nav-item.active">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Card Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="BoxShadow" Value="{StaticResource CardShadow}"/>
+        <Setter Property="Padding" Value="24"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderLightBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.card:pointerover">
+        <Setter Property="BoxShadow" Value="{StaticResource CardShadowHover}"/>
+    </Style>
+
+    <Style Selector="Border.card-elevated">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowLg}"/>
+        <Setter Property="Padding" Value="32"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <Style Selector="Border.card-flat">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Text Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="TextBlock.h1">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="LineHeight" Value="36"/>
+    </Style>
+
+    <Style Selector="TextBlock.h2">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="LineHeight" Value="28"/>
+    </Style>
+
+    <Style Selector="TextBlock.h3">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="LineHeight" Value="24"/>
+    </Style>
+
+    <Style Selector="TextBlock.body">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="LineHeight" Value="22"/>
+    </Style>
+
+    <Style Selector="TextBlock.caption">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="LineHeight" Value="18"/>
+    </Style>
+
+    <Style Selector="TextBlock.label">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <Style Selector="TextBlock.helper">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource TextTertiaryBrush}"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Input Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="TextBox.search">
+        <Setter Property="CornerRadius" Value="24"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="Background" Value="#F1F5F9"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.search:focus /template/ Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BoxShadow" Value="0 0 0 4 #3B5BDB20"/>
+    </Style>
+
+    <Style Selector="TextBox.input">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.input:focus /template/ Border">
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Progress Bar Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="ProgressBar.upload">
+        <Setter Property="Height" Value="6"/>
+        <Setter Property="CornerRadius" Value="3"/>
+        <Setter Property="Background" Value="#E2E8F0"/>
+    </Style>
+    <Style Selector="ProgressBar.upload /template/ Border#PART_Indicator">
+        <Setter Property="CornerRadius" Value="3"/>
+        <Setter Property="Background" Value="{StaticResource PrimaryGradientBrush}"/>
+    </Style>
+
+    <Style Selector="ProgressBar.quota">
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Background" Value="#E2E8F0"/>
+    </Style>
+    <Style Selector="ProgressBar.quota /template/ Border#PART_Indicator">
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Background" Value="{StaticResource PrimaryGradientBrush}"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- List & Item Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="ListBoxItem.file-item">
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Margin" Value="4,2"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="ListBoxItem.file-item:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource HoverBgBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem.file-item:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource SelectedBgBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem.file-item:selected">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+
+    <Style Selector="ListBox.file-list">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Badge & Tag Styles -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.badge">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="8,3"/>
+        <Setter Property="Background" Value="#EEF2FF"/>
+    </Style>
+    
+    <Style Selector="Border.badge-primary">
+        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+    
+    <Style Selector="Border.badge-success">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="8,3"/>
+        <Setter Property="Background" Value="{StaticResource SuccessLightBrush}"/>
+    </Style>
+    
+    <Style Selector="Border.badge-warning">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="8,3"/>
+        <Setter Property="Background" Value="{StaticResource WarningLightBrush}"/>
+    </Style>
+    
+    <Style Selector="Border.badge-danger">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="8,3"/>
+        <Setter Property="Background" Value="{StaticResource DangerLightBrush}"/>
+    </Style>
+
+    <Style Selector="Border.tag">
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="Background" Value="#F1F5F9"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Divider & Separator -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.divider">
+        <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Height" Value="1"/>
+    </Style>
+    
+    <Style Selector="Border.divider-vertical">
+        <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Width" Value="1"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Status Indicators -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.status-success">
+        <Setter Property="Background" Value="{StaticResource SuccessLightBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12"/>
+    </Style>
+    
+    <Style Selector="Border.status-error">
+        <Setter Property="Background" Value="{StaticResource DangerLightBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12"/>
+    </Style>
+    
+    <Style Selector="Border.status-warning">
+        <Setter Property="Background" Value="{StaticResource WarningLightBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12"/>
+    </Style>
+    
+    <Style Selector="Border.status-info">
+        <Setter Property="Background" Value="{StaticResource InfoLightBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Empty State -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.empty-state">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="48"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Loading Animation -->
+    <!-- ============================================ -->
+    
+    <Style Selector="Border.loading-spinner">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+</Styles>

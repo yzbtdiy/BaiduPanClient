@@ -1,0 +1,186 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BaiduPanClient.Desktop.ViewModels"
+        x:Class="BaiduPanClient.Desktop.Views.RemoteFolderDialog"
+        x:DataType="vm:RemoteFolderDialogViewModel"
+        Title="选择网盘目录"
+        Width="600" Height="500"
+        CanResize="True"
+        MinWidth="400" MinHeight="300"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto,Auto">
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Border Width="40" Height="40" CornerRadius="10"
+                        Background="{StaticResource PrimaryBrush}">
+                    <PathIcon Data="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                              Width="22" Height="22"
+                              Foreground="White"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="选择网盘目录" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="选择要下载的目录" 
+                               Classes="caption"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Breadcrumb -->
+        <Border Grid.Row="1" 
+                Background="White" 
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,8"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Breadcrumbs}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:BreadcrumbItem">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Name}" 
+                                           TextTrimming="CharacterEllipsis" 
+                                           MaxWidth="100"
+                                           FontSize="12"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="›" 
+                                           VerticalAlignment="Center" 
+                                           Foreground="{StaticResource TextTertiaryBrush}"
+                                           FontSize="14"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Folder List -->
+        <Border Grid.Row="2" 
+                Background="White"
+                CornerRadius="8"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                Margin="0,0,0,16">
+            <Grid RowDefinitions="Auto,*">
+                <!-- Header -->
+                <Border Grid.Row="0" 
+                        Background="{StaticResource SurfaceBrush}"
+                        CornerRadius="8,8,0,0"
+                        Padding="12,8"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <TextBlock Text="文件夹" 
+                               Classes="caption" 
+                               FontWeight="SemiBold"/>
+                </Border>
+                
+                <!-- List -->
+                <ScrollViewer Grid.Row="1" 
+                              MaxHeight="250"
+                              VerticalScrollBarVisibility="Auto">
+                    <Panel>
+                        <!-- Loading -->
+                        <StackPanel IsVisible="{Binding IsLoading}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="12"
+                                    Margin="20">
+                            <ProgressBar IsIndeterminate="True" Width="120"/>
+                            <TextBlock Text="加载中..." Classes="caption"/>
+                        </StackPanel>
+                        
+                        <!-- Empty -->
+                        <StackPanel IsVisible="{Binding !IsLoading}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="8"
+                                    Margin="20">
+                            <PathIcon Data="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                                      Width="32" Height="32"
+                                      Foreground="{StaticResource BorderBrush}"/>
+                            <TextBlock Text="此目录下没有文件夹" Classes="caption"/>
+                        </StackPanel>
+                        
+                        <!-- Folders -->
+                        <ListBox ItemsSource="{Binding Folders}"
+                                 SelectedItem="{Binding SelectedFolder}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Padding="4">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="vm:RemoteFolderItem">
+                                    <Grid ColumnDefinitions="*,Auto" Height="40">
+                                        <StackPanel Grid.Column="0" 
+                                                    Orientation="Horizontal" 
+                                                    Spacing="10">
+                                            <PathIcon Data="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                                      Width="20" Height="20"
+                                                      Foreground="{StaticResource PrimaryBrush}"/>
+                                            <TextBlock Text="{Binding Name}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="14"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1"
+                                                Classes="icon"
+                                                Width="28"
+                                                Height="28"
+                                                Padding="4"
+                                                Command="{Binding $parent[Window].((vm:RemoteFolderDialogViewModel)DataContext).OpenSelectedFolderCommand}"
+                                                ToolTip.Tip="进入">
+                                            <PathIcon Data="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"
+                                                      Width="16" Height="16"/>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Panel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Current Selection -->
+        <Border Grid.Row="3"
+                Background="{StaticResource SelectedBgBrush}"
+                CornerRadius="8"
+                Padding="12,10"
+                Margin="0,0,0,16"
+                IsVisible="{Binding CurrentPath, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="当前选择:" Classes="caption"/>
+                <TextBlock Text="{Binding CurrentPath}" 
+                           FontWeight="Medium"
+                           Foreground="{StaticResource PrimaryBrush}"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="4" 
+                    Orientation="Horizontal" 
+                    Spacing="10"
+                    HorizontalAlignment="Right">
+            <Button Classes="secondary" 
+                    Width="90" 
+                    Height="38"
+                    Click="OnCancelClick">取消</Button>
+            <Button Classes="primary" 
+                    Width="90" 
+                    Height="38"
+                    Command="{Binding ConfirmCommand}"
+                    IsEnabled="{Binding CanConfirm}">确定</Button>
+        </StackPanel>
+    </Grid>
+</Window>

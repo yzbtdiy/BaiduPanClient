@@ -1,0 +1,372 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BaiduPanClient.Desktop.ViewModels"
+             xmlns:m="using:BaiduPanClient.Core.Models"
+             xmlns:sys="using:System"
+             mc:Ignorable="d"
+             x:Class="BaiduPanClient.Desktop.Views.FileListView"
+             x:DataType="vm:FileListViewModel"
+             Background="{StaticResource SurfaceBrush}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Toolbar -->
+        <Border Grid.Row="0" Background="White" Padding="20,14"
+                BoxShadow="0 1 4 0 #00000008">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <!-- Breadcrumbs -->
+                <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Disabled"
+                              MaxWidth="350">
+                    <ItemsControl ItemsSource="{Binding Breadcrumbs}" 
+                                  VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:BreadcrumbItem">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Button Classes="tool" 
+                                            Padding="8,5"
+                                            Height="32"
+                                            Command="{Binding $parent[UserControl].((vm:FileListViewModel)DataContext).NavigateToCommand}"
+                                            CommandParameter="{Binding Path}">
+                                        <TextBlock Text="{Binding Name}" 
+                                                   TextTrimming="CharacterEllipsis" 
+                                                   MaxWidth="100"
+                                                   FontSize="13"/>
+                                    </Button>
+                                    <TextBlock Text="›" 
+                                               VerticalAlignment="Center" 
+                                               Foreground="{StaticResource TextTertiaryBrush}"
+                                               FontSize="14" 
+                                               Margin="0,0,0,2"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Search -->
+                <Grid Grid.Column="1" Margin="20,0" ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" Classes="search"
+                             Text="{Binding SearchKeyword}"
+                             Watermark="搜索文件名..."
+                             Height="40">
+                        <TextBox.InnerLeftContent>
+                            <PathIcon Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                                      Width="18" Height="18"
+                                      Foreground="{StaticResource TextTertiaryBrush}"
+                                      Margin="12,0,0,0"/>
+                        </TextBox.InnerLeftContent>
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Return" Command="{Binding SearchCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                    <Button Grid.Column="1" Classes="icon" Margin="8,0,0,0"
+                            Command="{Binding ClearSearchCommand}"
+                            ToolTip.Tip="清除搜索"
+                            IsVisible="{Binding IsSearchMode}">
+                        <PathIcon Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                                  Width="18" Height="18"/>
+                    </Button>
+                </Grid>
+
+                <!-- Actions -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="icon" 
+                            Command="{Binding NavigateUpCommand}"
+                            ToolTip.Tip="返回上级目录">
+                        <PathIcon Data="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+                                  Width="20" Height="20"/>
+                    </Button>
+                    <Button Classes="icon"
+                            Command="{Binding LoadFilesCommand}"
+                            CommandParameter="{Binding CurrentPath}"
+                            ToolTip.Tip="刷新列表">
+                        <PathIcon Data="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+                                  Width="20" Height="20"/>
+                    </Button>
+                    <Border Classes="divider-vertical" Margin="4,0"/>
+                    <Button x:Name="UploadButton" Classes="primary" Padding="14,10" Height="40">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Data="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"
+                                      Width="16" Height="16"/>
+                            <TextBlock Text="上传文件"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="UploadFolderButton" Classes="secondary" Padding="14,10" Height="40">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Data="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                                      Width="16" Height="16"/>
+                            <TextBlock Text="上传目录"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NewFolderButton" Classes="secondary" Padding="14,10" Height="40">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Data="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"
+                                      Width="16" Height="16"/>
+                            <TextBlock Text="新建"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Search Indicator -->
+        <Border Grid.Row="1" Background="{StaticResource SelectedBgBrush}" Padding="20,10"
+                IsVisible="{Binding IsSearchMode}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                          Width="18" Height="18"
+                          Foreground="{StaticResource PrimaryBrush}"/>
+                <TextBlock VerticalAlignment="Center" FontSize="13">
+                    <Run Text="搜索"/>
+                    <Run Text="&quot;"/><Run Text="{Binding SearchKeyword}" FontWeight="SemiBold"/><Run Text="&quot;"/>
+                    <Run Text="的结果"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- File List -->
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}">
+            <Grid RowDefinitions="Auto,*">
+                <!-- Header -->
+                <Border Grid.Row="0" Background="White" Padding="16,10"
+                        BorderBrush="{StaticResource BorderBrush}" 
+                        BorderThickness="0,0,0,1"
+                        BoxShadow="0 1 2 0 #00000005">
+                    <Grid ColumnDefinitions="40,*,120,160,100">
+                        <TextBlock Grid.Column="1" Text="文件名" 
+                                   Classes="caption" 
+                                   FontWeight="SemiBold"
+                                   Margin="12,0" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Grid.Column="2" Text="大小" 
+                                   Classes="caption" 
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right" 
+                                   Margin="0,0,20,0" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Grid.Column="3" Text="修改时间" 
+                                   Classes="caption" 
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Grid.Column="4" Text="操作" 
+                                   Classes="caption" 
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Content -->
+                <Panel Grid.Row="1">
+                    <!-- Loading -->
+                    <Border IsVisible="{Binding IsLoading}" 
+                            Background="#F0FFFFFF" 
+                            ZIndex="10">
+                        <StackPanel HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center" 
+                                    Spacing="20">
+                            <Border Width="48" Height="48" CornerRadius="24"
+                                    BorderBrush="{StaticResource PrimaryBrush}"
+                                    BorderThickness="3"
+                                    Background="Transparent">
+                                <Border.Styles>
+                                    <Style Selector="Border">
+                                        <Style.Animations>
+                                            <Animation IterationCount="Infinite" Duration="0:0:1">
+                                                <KeyFrame Cue="0%">
+                                                    <Setter Property="RotateTransform.Angle" Value="0"/>
+                                                </KeyFrame>
+                                                <KeyFrame Cue="100%">
+                                                    <Setter Property="RotateTransform.Angle" Value="360"/>
+                                                </KeyFrame>
+                                            </Animation>
+                                        </Style.Animations>
+                                    </Style>
+                                </Border.Styles>
+                            </Border>
+                            <TextBlock Text="正在加载文件..." 
+                                       Classes="caption" 
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Empty State -->
+                    <Border IsVisible="{Binding !IsLoading}"
+                            Classes="empty-state"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                        <Border.IsVisible>
+                            <Binding Path="Files.Count">
+                                <Binding.Converter>
+                                    <x:Static Member="ObjectConverters.IsNull"/>
+                                </Binding.Converter>
+                            </Binding>
+                        </Border.IsVisible>
+                        <StackPanel HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center"
+                                    Spacing="16">
+                            <Border Width="80" Height="80" CornerRadius="40"
+                                    Background="{StaticResource SelectedBgBrush}">
+                                <PathIcon Data="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                                          Width="40" Height="40"
+                                          Foreground="{StaticResource PrimaryBrush}"/>
+                            </Border>
+                            <TextBlock Text="此目录为空" 
+                                       Classes="h3"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="点击上方按钮上传文件或创建文件夹"
+                                       Classes="caption"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- File List -->
+                    <ListBox ItemsSource="{Binding Files}"
+                             SelectedItem="{Binding SelectedFile}"
+                             Classes="file-list"
+                             SelectionMode="Single"
+                             x:Name="FileListBox">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="m:FileItem">
+                                <Grid ColumnDefinitions="40,*,120,160,100"
+                                      Height="52" Margin="0,1">
+
+                                    <!-- Icon -->
+                                    <Grid Grid.Column="0" Width="36" Height="36">
+                                        <!-- Folder Icon -->
+                                        <Border IsVisible="{Binding IsDirectory}"
+                                                Width="36" Height="36"
+                                                CornerRadius="8"
+                                                Background="#EEF2FF"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                            <PathIcon Data="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                                      Width="20" Height="20"
+                                                      Foreground="#3B5BDB"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                        </Border>
+                                        <!-- File Icon -->
+                                        <Border IsVisible="{Binding !IsDirectory}"
+                                                Width="36" Height="36"
+                                                CornerRadius="8"
+                                                Background="#F0FDF4"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                            <PathIcon Data="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"
+                                                      Width="20" Height="20"
+                                                      Foreground="#10B981"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Name -->
+                                    <StackPanel Grid.Column="1" 
+                                                VerticalAlignment="Center" 
+                                                Margin="12,0">
+                                        <TextBlock Text="{Binding ServerFilename}"
+                                                   FontSize="14" 
+                                                   FontWeight="Medium"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding ServerFilename}"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Classes="helper"
+                                                   IsVisible="{Binding !IsDirectory}"
+                                                   Text="{Binding CategoryDisplay}"/>
+                                    </StackPanel>
+
+                                    <!-- Size -->
+                                    <TextBlock Grid.Column="2" 
+                                               Text="{Binding SizeDisplay}"
+                                               Classes="caption" 
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" 
+                                               Margin="0,0,20,0"/>
+
+                                    <!-- Time -->
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding ModifiedTime, StringFormat='{}{0:yyyy/MM/dd HH:mm}'}"
+                                               Classes="caption" 
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- Actions -->
+                                    <StackPanel Grid.Column="4" 
+                                                Orientation="Horizontal" 
+                                                Spacing="4"
+                                                VerticalAlignment="Center" 
+                                                HorizontalAlignment="Center">
+                                        <Button Classes="icon" 
+                                                Width="32" 
+                                                Height="32" 
+                                                Padding="6"
+                                                Tag="{Binding .}"
+                                                x:Name="DownloadItemBtn"
+                                                ToolTip.Tip="下载">
+                                            <PathIcon Data="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"
+                                                      Width="16" Height="16"/>
+                                        </Button>
+                                        <Button Classes="icon" 
+                                                Width="32" 
+                                                Height="32" 
+                                                Padding="6"
+                                                Tag="{Binding .}"
+                                                x:Name="RenameItemBtn"
+                                                ToolTip.Tip="重命名">
+                                            <PathIcon Data="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                                                      Width="16" Height="16"/>
+                                        </Button>
+                                        <Button Classes="icon" 
+                                                Width="32" 
+                                                Height="32" 
+                                                Padding="6"
+                                                Tag="{Binding .}"
+                                                x:Name="DeleteItemBtn"
+                                                ToolTip.Tip="删除">
+                                            <PathIcon Data="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                                                      Width="16" Height="16"
+                                                      Foreground="{StaticResource DangerBrush}"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Panel>
+            </Grid>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="White" Padding="20,10"
+                BorderBrush="{StaticResource BorderBrush}" 
+                BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" 
+                           Text="{Binding StatusMessage}"
+                           Classes="helper" 
+                           VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            Spacing="16">
+                    <TextBlock Text="{Binding CurrentPath}"
+                               Classes="helper" 
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               TextTrimming="CharacterEllipsis" 
+                               MaxWidth="400"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
