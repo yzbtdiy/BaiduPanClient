@@ -78,7 +78,7 @@ BaiduPanClient/
 
 1. 克隆仓库
 ```bash
-git clone https://github.com/yourusername/baidupan-client.git
+git clone https://github.com/yzbtdiy/BaiduPanClient.git
 cd baidupan-client/BaiduPanClient
 ```
 
@@ -203,5 +203,5 @@ dotnet publish BaiduPanClient.Desktop -c Release -r linux-x64 --self-contained t
 
 ## 联系方式
 
-- 项目主页: https://github.com/yourusername/baidupan-client
-- 问题反馈: https://github.com/yourusername/baidupan-client/issues
+- 项目主页: https://github.com/yzbtdiy/BaiduPanClient
+- 问题反馈: https://github.com/yzbtdiy/BaiduPanClient/issues
